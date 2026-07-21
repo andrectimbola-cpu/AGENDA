@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda André Timbola Locuções</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --dark: #141414;
+    --card: #1c1c1c;
+    --border: #2a2a2a;
+    --run: #F97316;
+    --bike: #22C55E;
+    --both: #8B5CF6;
+    --accent: #F97316;
+    --text: #e8e8e8;
+    --muted: #888;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--black); color: var(--text); font-family: 'Inter', sans-serif; min-height: 100vh; }
+
+  header {
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.1;
+  }
+  .logo span { color: var(--accent); }
+
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--dark);
+    padding: 0 24px;
+  }
+  .tab {
+    padding: 12px 20px;
+    cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #ea6a0a; }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-sm { padding: 5px 12px; font-size: 13px; }
+  .btn-danger { background: #ef4444; color: #fff; }
+  .btn-danger:hover { background: #dc2626; }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .filter-btn[data-filter="todos"].active { color: var(--white); border-color: var(--white); }
+  .filter-btn[data-filter="corrida"].active { color: var(--run); border-color: var(--run); }
+  .filter-btn[data-filter="ciclismo"].active { color: var(--bike); border-color: var(--bike); }
+  .filter-btn[data-filter="ambos"].active { color: var(--both); border-color: var(--both); }
+
+  .search-input {
+    flex: 1;
+    min-width: 180px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 12px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+  .search-input::placeholder { color: var(--muted); }
+
+  .events-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .month-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 20px;
+    margin-bottom: 6px;
+    padding-left: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .month-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .event-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: background 0.15s;
+  }
+  .event-card:hover { background: #222; }
+  .event-card.corrida { border-left-color: var(--run); }
+  .event-card.ciclismo { border-left-color: var(--bike); }
+  .event-card.ambos { border-left-color: var(--both); }
+  .event-card.orcamento { border-left-color: #f59e0b; }
+  .event-card.livre { border-left-color: #2a2a2a; background: #111; opacity: 0.6; }
+  .event-card.livre:hover { opacity: 1; border-left-color: #444; }
+
+  .event-date-block { min-width: 52px; text-align: center; flex-shrink: 0; }
+  .event-day {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--white);
+  }
+  .event-weekday {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .event-month-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .event-info { flex: 1; min-width: 0; }
+  .event-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .event-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+    align-items: center;
+  }
+  .event-obs { font-size: 13px; color: var(--muted); margin-top: 4px; font-style: italic; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .badge.corrida { background: rgba(249,115,22,0.15); color: var(--run); }
+  .badge.ciclismo { background: rgba(34,197,94,0.15); color: var(--bike); }
+  .badge.ambos { background: rgba(139,92,246,0.15); color: var(--both); }
+  .badge.orcamento { background: rgba(245,158,11,0.15); color: #f59e0b; }
+
+  .event-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+
+  /* CALENDAR */
+  .calendar-wrapper { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cal-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 1px; text-transform: uppercase; }
+  .cal-nav { background: none; border: 1px solid var(--border); color: var(--text); cursor: pointer; padding: 6px 14px; border-radius: 4px; font-size: 16px; }
+  .cal-nav:hover { border-color: var(--accent); color: var(--accent); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .cal-day-header { padding: 10px; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--border); }
+  .cal-day { min-height: 80px; padding: 6px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.1s; }
+  .cal-day:nth-child(7n) { border-right: none; }
+  .cal-day:hover { background: #222; }
+  .cal-day.other-month .cal-day-num { color: #444; }
+  .cal-day.today .cal-day-num { background: var(--accent); color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+  .cal-day-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 4px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+  .cal-event-dot { font-size: 11px; padding: 1px 5px; border-radius: 3px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .cal-event-dot.corrida { background: rgba(249,115,22,0.25); color: var(--run); }
+  .cal-event-dot.ciclismo { background: rgba(34,197,94,0.2); color: var(--bike); }
+  .cal-event-dot.ambos { background: rgba(139,92,246,0.2); color: var(--both); }
+  .cal-event-dot.orcamento { background: rgba(245,158,11,0.2); color: #f59e0b; }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--dark); border: 1px solid var(--border); border-radius: 10px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--border); }
+  .modal-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .modal-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 20px; line-height: 1; padding: 2px; }
+  .modal-close:hover { color: var(--white); }
+  .modal-body { padding: 22px; }
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .form-input, .form-select, .form-textarea { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 9px 12px; color: var(--text); font-size: 14px; font-family: 'Inter', sans-serif; transition: border-color 0.15s; }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--accent); }
+  .form-select option { background: var(--dark); }
+  .form-textarea { min-height: 80px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 22px; border-top: 1px solid var(--border); }
+
+  /* STATS */
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 24px; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; text-align: center; }
+  .stat-value { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 32px; line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .toast { position: fixed; bottom: 24px; right: 24px; background: #16a34a; color: #fff; padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; z-index: 300; opacity: 0; transform: translateY(10px); transition: all 0.3s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .cal-day { min-height: 54px; }
+    .event-card { gap: 10px; }
+    .event-actions { flex-direction: row; }
+    .cal-event-dot { display: none; }
+    .cal-day.has-event::after { content: '●'; font-size: 8px; display: block; text-align: center; color: var(--accent); }
+    header { flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
+    .logo { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🎙 <span>AGENDA</span> ANDRÉ TIMBOLA LOCUÇÕES</div>
+  <div>
+    <button class="btn btn-primary" onclick="openModal()">+ Novo Evento</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('lista', this)">📋 Lista</div>
+  <div class="tab" onclick="switchTab('calendario', this)">📅 Calendário</div>
+</div>
+
+<main>
+  <div class="stats-row" id="statsRow"></div>
+
+  <!-- LISTA -->
+  <div id="view-lista">
+    <div class="filters">
+      <input type="text" class="search-input" placeholder="Buscar evento ou cidade..." oninput="renderList()" id="searchInput">
+      <button class="filter-btn active" data-filter="todos" onclick="setFilter('todos',this)">Todos</button>
+      <button class="filter-btn" data-filter="corrida" onclick="setFilter('corrida',this)">🏃 Corrida</button>
+      <button class="filter-btn" data-filter="ciclismo" onclick="setFilter('ciclismo',this)">🚴 Ciclismo</button>
+      <button class="filter-btn" data-filter="ambos" onclick="setFilter('ambos',this)">Ambos</button>
+      <button class="filter-btn" data-filter="orcamento" onclick="setFilter('orcamento',this)">💰 Orçamento</button>
+    </div>
+    <div class="events-list" id="eventsList"></div>
+  </div>
+
+  <!-- CALENDÁRIO -->
+  <div id="view-calendario" style="display:none">
+    <div class="calendar-wrapper">
+      <div class="cal-header">
+        <button class="cal-nav" onclick="changeMonth(-1)">&#8592;</button>
+        <div class="cal-title" id="calTitle"></div>
+        <button class="cal-nav" onclick="changeMonth(1)">&#8594;</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+  </div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Novo Evento</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Nome do Evento *</label>
+        <input class="form-input" id="fNome" placeholder="Ex: Maratona de Curitiba">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Data *</label>
+          <input class="form-input" type="date" id="fData">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Horário</label>
+          <input class="form-input" type="time" id="fHorario">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Modalidade *</label>
+          <select class="form-select" id="fModalidade">
+            <option value="corrida">🏃 Corrida de Rua</option>
+            <option value="ciclismo">🚴 Ciclismo</option>
+            <option value="ambos">🏃🚴 Corrida + Ciclismo</option>
+            <option value="orcamento">💰 Orçamento / Pendente</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="fStatus">
+            <option value="confirmado">✅ Confirmado</option>
+            <option value="tentativo">⏳ Tentativo</option>
+            <option value="concluido">🏁 Concluído</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Cidade</label>
+          <input class="form-input" id="fCidade" placeholder="Ex: Dois Vizinhos">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Estado</label>
+          <input class="form-input" id="fEstado" placeholder="PR" maxlength="2">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Local / Largada</label>
+        <input class="form-input" id="fLocal" placeholder="Ex: Parque Municipal">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Observações</label>
+        <textarea class="form-textarea" id="fObs" placeholder="Contato, cachê, distâncias, detalhes..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveEvent()">Salvar Evento</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirmOverlay">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-header">
+      <div class="modal-title">Confirmar exclusão</div>
+    </div>
+    <div class="modal-body" style="padding:20px 22px">
+      <p style="color:var(--text);font-size:15px">Tem certeza que deseja remover este evento?</p>
+      <p style="color:var(--muted);font-size:13px;margin-top:6px" id="confirmEventName"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeConfirm()">Cancelar</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">🗑️ Remover</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SEED_EVENTS = [
+  // JANEIRO 2026
+  { id:'s01', nome:'Copa Ninja', data:'2026-01-17', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s02', nome:'Copa Ninja', data:'2026-01-18', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s03', nome:'Night Run Abelardo', data:'2026-01-24', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Abelardo Luz', estado:'SC', local:'', obs:'' },
+
+  // FEVEREIRO 2026
+  { id:'s04', nome:'Rota do Vinho', data:'2026-02-01', horario:'', modalidade:'ciclismo', status:'confirmado', cidade:'Bituruna', estado:'PR', local:'', obs:'' },
+  { id:'s05', nome:'Copa Oeste', data:'2026-02-22', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Xaxim', estado:'SC', local:'', obs:'' },
+  { id:'s06', nome:'2ª Corrida Move PB', data:'2026-02-28', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Pato Branco', estado:'PR', local:'', obs:'' },
+
+  // MARÇO 2026
+  { id:'s07', nome:'Corrida Frederico Westphalen', data:'2026-03-01', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Frederico Westphalen', estado:'RS', local:'', obs:'' },
+  { id:'s08', nome:'Corrida PORTI', data:'2026-03-08', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Cascavel', estado:'PR', local:'', obs:'' },
+  { id:'s09', nome:'Corrida Sicredi', data:'2026-03-15', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Pinhalzinho', estado:'SC', local:'', obs:'' },
+  { id:'s10', nome:'Copa Ninja', data:'2026-03-21', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s11', nome:'Copa Ninja', data:'2026-03-22', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s12', nome:'Triathlon Guarapuava', data:'2026-03-29', horario:'', modalidade:'ambos', status:'confirmado', cidade:'Guarapuava', estado:'PR', local:'', obs:'' },
+
+  // ABRIL 2026
+  { id:'s13', nome:'True X', data:'2026-04-11', horario:'', modalidade:'ambos', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s14', nome:'True X', data:'2026-04-12', horario:'', modalidade:'ambos', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s15', nome:'Rodeio Bonito', data:'2026-04-19', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Rodeio Bonito', estado:'RS', local:'', obs:'' },
+  { id:'s16', nome:'Evolua Chapecó', data:'2026-04-26', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Chapecó', estado:'SC', local:'', obs:'' },
+
+  // MAIO 2026
+  { id:'s17', nome:'Corrida do Trabalhador', data:'2026-05-01', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Francisco Beltrão', estado:'PR', local:'', obs:'Feriado' },
+  { id:'s18', nome:'Rota das Catedrais', data:'2026-05-03', horario:'', modalidade:'ciclismo', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s19', nome:'Corrida ACORXAN', data:'2026-05-10', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s20', nome:'Evolua Kids', data:'2026-05-16', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Realeza', estado:'PR', local:'', obs:'' },
+  { id:'s21', nome:'MTB Caçador', data:'2026-05-17', horario:'', modalidade:'ciclismo', status:'confirmado', cidade:'Caçador', estado:'SC', local:'', obs:'' },
+  { id:'s22', nome:'Corrida do Comércio', data:'2026-05-24', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s23', nome:'Corrida PM DV', data:'2026-05-30', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Dois Vizinhos', estado:'PR', local:'', obs:'' },
+
+  // JUNHO 2026
+  { id:'s24', nome:'Maratona das Cachoeiras', data:'2026-06-07', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Ivaí', estado:'PR', local:'', obs:'' },
+  { id:'s25', nome:'Corrida da Fogueira - São João', data:'2026-06-13', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s26', nome:'Evolua Beltrão', data:'2026-06-14', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Francisco Beltrão', estado:'PR', local:'', obs:'' },
+  { id:'s27', nome:'Vale', data:'2026-06-21', horario:'', modalidade:'corrida', status:'tentativo', cidade:'', estado:'', local:'', obs:'' },
+
+  // JULHO 2026
+  { id:'s28', nome:'Evolua Kids Marmeleiro', data:'2026-07-11', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Marmeleiro', estado:'PR', local:'', obs:'' },
+  { id:'s29', nome:'Marcelo - Guarapuava', data:'2026-07-12', horario:'', modalidade:'corrida', status:'tentativo', cidade:'Guarapuava', estado:'PR', local:'', obs:'' },
+  { id:'s30', nome:'Ninja', data:'2026-07-18', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s31', nome:'Ninja', data:'2026-07-19', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s32', nome:'Orçamento Palmitinho / Maringá Guina', data:'2026-07-26', horario:'', modalidade:'orcamento', status:'tentativo', cidade:'', estado:'', local:'', obs:'Aguardando confirmação' },
+
+  // AGOSTO 2026
+  { id:'s33', nome:'Duathlon Dodi', data:'2026-08-02', horario:'', modalidade:'ambos', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s34', nome:'Evolua Kids Pato Branco', data:'2026-08-08', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Pato Branco', estado:'PR', local:'', obs:'+ Corrida de Rua Nova Esperança do Sudoeste (noite)' },
+  { id:'s35', nome:'Vale', data:'2026-08-16', horario:'', modalidade:'corrida', status:'tentativo', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s36', nome:'Corrida ACORPATO', data:'2026-08-23', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Pato Branco', estado:'PR', local:'', obs:'' },
+  { id:'s37', nome:'Pedal Lasberg', data:'2026-08-30', horario:'', modalidade:'ciclismo', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+
+  // SETEMBRO 2026
+  { id:'s38', nome:'Evolua Kids Guarapuava', data:'2026-09-12', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Guarapuava', estado:'PR', local:'', obs:'' },
+  { id:'s39', nome:'Orçamento PRONNER', data:'2026-09-13', horario:'', modalidade:'orcamento', status:'tentativo', cidade:'', estado:'', local:'', obs:'Aguardando confirmação' },
+  { id:'s40', nome:'Caluba Sementes', data:'2026-09-20', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s41', nome:'Night Run PB', data:'2026-09-26', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Pato Branco', estado:'PR', local:'', obs:'' },
+  { id:'s42', nome:'Palmitos', data:'2026-09-27', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Palmitos', estado:'SC', local:'', obs:'' },
+
+  // OUTUBRO 2026
+  { id:'s43', nome:'Eleições', data:'2026-10-03', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'Sem eventos - Eleições' },
+  { id:'s44', nome:'Eleições', data:'2026-10-04', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'Sem eventos - Eleições' },
+  { id:'s45', nome:'Desafio das Montanhas', data:'2026-10-10', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s46', nome:'Desafio das Montanhas', data:'2026-10-11', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s47', nome:'Evolua Kids São Lourenço D\'Oeste', data:'2026-10-17', horario:'', modalidade:'corrida', status:'confirmado', cidade:'São Lourenço D\'Oeste', estado:'SC', local:'', obs:'' },
+  { id:'s48', nome:'Elas na Magrela', data:'2026-10-18', horario:'', modalidade:'ciclismo', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+
+  // NOVEMBRO 2026
+  { id:'s49', nome:'Chopinzinho', data:'2026-11-01', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Chopinzinho', estado:'PR', local:'', obs:'' },
+  { id:'s50', nome:'Evolua Kids Dois Vizinhos', data:'2026-11-07', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Dois Vizinhos', estado:'PR', local:'', obs:'' },
+  { id:'s51', nome:'Só Para Elas - ABBA', data:'2026-11-08', horario:'', modalidade:'corrida', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s52', nome:'Capanema', data:'2026-11-15', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Capanema', estado:'PR', local:'', obs:'' },
+  { id:'s53', nome:'Desafio Malacarne', data:'2026-11-21', horario:'', modalidade:'ambos', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s54', nome:'Desafio Malacarne', data:'2026-11-22', horario:'', modalidade:'ambos', status:'confirmado', cidade:'', estado:'', local:'', obs:'' },
+  { id:'s55', nome:'Iraí', data:'2026-11-29', horario:'', modalidade:'corrida', status:'confirmado', cidade:'Iraí', estado:'RS', local:'', obs:'' },
+];
+
+let events = JSON.parse(localStorage.getItem('locutor_events_v2') || 'null');
+if (!events) {
+  events = SEED_EVENTS;
+  localStorage.setItem('locutor_events_v2', JSON.stringify(events));
+}
+
+let editingId = null;
+let filterActive = 'todos';
+let calMonth = new Date().getMonth();
+let calYear = new Date().getFullYear();
+
+const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const MONTHS_SHORT = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const WEEKDAYS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+function saveToStorage() { localStorage.setItem('locutor_events_v2', JSON.stringify(events)); }
+
+function showToast(msg, color='#16a34a') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.background = color;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('view-lista').style.display = tab === 'lista' ? '' : 'none';
+  document.getElementById('view-calendario').style.display = tab === 'calendario' ? '' : 'none';
+  if (tab === 'calendario') renderCalendar();
+}
+
+function setFilter(f, el) {
+  filterActive = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderList();
+}
+
+function openModal(id=null) {
+  editingId = id;
+  document.getElementById('modalTitle').textContent = id ? 'Editar Evento' : 'Novo Evento';
+  if (id) {
+    const ev = events.find(e => e.id === id);
+    document.getElementById('fNome').value = ev.nome;
+    document.getElementById('fData').value = ev.data;
+    document.getElementById('fHorario').value = ev.horario || '';
+    document.getElementById('fModalidade').value = ev.modalidade;
+    document.getElementById('fStatus').value = ev.status;
+    document.getElementById('fCidade').value = ev.cidade || '';
+    document.getElementById('fEstado').value = ev.estado || '';
+    document.getElementById('fLocal').value = ev.local || '';
+    document.getElementById('fObs').value = ev.obs || '';
+  } else {
+    ['fNome','fHorario','fCidade','fEstado','fLocal','fObs'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('fData').value = '';
+    document.getElementById('fModalidade').value = 'corrida';
+    document.getElementById('fStatus').value = 'confirmado';
+  }
+  document.getElementById('modalOverlay').classList.add('open');
+  setTimeout(() => document.getElementById('fNome').focus(), 100);
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  editingId = null;
+}
+
+function saveEvent() {
+  const nome = document.getElementById('fNome').value.trim();
+  const data = document.getElementById('fData').value;
+  if (!nome || !data) { showToast('⚠️ Nome e data são obrigatórios', '#dc2626'); return; }
+  const ev = {
+    id: editingId || Date.now().toString(),
+    nome, data,
+    horario: document.getElementById('fHorario').value,
+    modalidade: document.getElementById('fModalidade').value,
+    status: document.getElementById('fStatus').value,
+    cidade: document.getElementById('fCidade').value.trim(),
+    estado: document.getElementById('fEstado').value.trim().toUpperCase(),
+    local: document.getElementById('fLocal').value.trim(),
+    obs: document.getElementById('fObs').value.trim(),
+  };
+  if (editingId) {
+    events[events.findIndex(e => e.id === editingId)] = ev;
+    showToast('✅ Evento atualizado!');
+  } else {
+    events.push(ev);
+    showToast('✅ Evento adicionado!');
+  }
+  saveToStorage(); closeModal(); renderAll();
+}
+
+let pendingDeleteId = null;
+
+function deleteEvent(id) {
+  const ev = events.find(e => e.id === id);
+  if (!ev) return;
+  pendingDeleteId = id;
+  document.getElementById('confirmEventName').textContent = ev.nome + ' — ' + ev.data.split('-').reverse().join('/');
+  document.getElementById('confirmOverlay').classList.add('open');
+}
+
+function confirmDelete() {
+  if (!pendingDeleteId) return;
+  events = events.filter(e => e.id !== pendingDeleteId);
+  pendingDeleteId = null;
+  closeConfirm();
+  saveToStorage(); renderAll();
+  showToast('🗑️ Evento removido', '#6b7280');
+}
+
+function closeConfirm() {
+  document.getElementById('confirmOverlay').classList.remove('open');
+  pendingDeleteId = null;
+}
+
+function getFiltered() {
+  const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
+  return events.filter(ev => {
+    const matchFilter = filterActive === 'todos' || ev.modalidade === filterActive;
+    const matchSearch = !q || ev.nome.toLowerCase().includes(q) || (ev.cidade||'').toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  }).sort((a,b) => a.data.localeCompare(b.data));
+}
+
+function fmtDate(dateStr) {
+  const d = new Date(dateStr + 'T12:00');
+  return {
+    day: dateStr.slice(8),
+    month: MONTHS_SHORT[d.getMonth()],
+    weekday: WEEKDAYS[d.getDay()]
+  };
+}
+
+function getAllWeekends() {
+  // Gera todos os sábados e domingos de 2026
+  const days = [];
+  const d = new Date('2026-01-01T12:00:00');
+  const end = new Date('2026-12-31T12:00:00');
+  while (d <= end) {
+    const dow = d.getDay();
+    if (dow === 0 || dow === 6) {
+      days.push(d.toISOString().slice(0,10));
+    }
+    d.setDate(d.getDate() + 1);
+  }
+  return days;
+}
+
+function renderList() {
+  const list = document.getElementById('eventsList');
+  const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
+  const modLabel = { corrida:'🏃 Corrida', ciclismo:'🚴 Ciclismo', ambos:'🏃🚴 Ambos', orcamento:'💰 Orçamento' };
+  const statusIcon = { confirmado:'✅', tentativo:'⏳', concluido:'🏁' };
+
+  // Se tem busca/filtro ativo (exceto "todos"), mostra só a lista filtrada normal
+  const isFiltered = filterActive !== 'todos' || q;
+
+  if (isFiltered) {
+    const filtered = events.filter(ev => {
+      const matchFilter = filterActive === 'todos' || ev.modalidade === filterActive;
+      const matchSearch = !q || ev.nome.toLowerCase().includes(q) || (ev.cidade||'').toLowerCase().includes(q);
+      return matchFilter && matchSearch;
+    }).sort((a,b) => a.data.localeCompare(b.data));
+
+    if (!filtered.length) {
+      list.innerHTML = `<div class="empty-state"><div class="icon">📭</div><p>Nenhum evento encontrado.</p></div>`;
+      return;
+    }
+
+    let html = ''; let lastMonth = '';
+    filtered.forEach(ev => {
+      const mKey = ev.data.slice(0,7);
+      if (mKey !== lastMonth) {
+        const [y,m] = ev.data.split('-');
+        html += `<div class="month-label">${MONTHS[parseInt(m)-1]} ${y}</div>`;
+        lastMonth = mKey;
+      }
+      html += buildEventCard(ev, modLabel, statusIcon);
+    });
+    list.innerHTML = html;
+    return;
+  }
+
+  // Modo completo: todos os fins de semana de 2026
+  const weekends = getAllWeekends();
+  // Mapa de data -> eventos
+  const evByDate = {};
+  events.forEach(ev => {
+    if (!evByDate[ev.data]) evByDate[ev.data] = [];
+    evByDate[ev.data].push(ev);
+  });
+
+  let html = ''; let lastMonth = '';
+  weekends.forEach(dateStr => {
+    const mKey = dateStr.slice(0,7);
+    if (mKey !== lastMonth) {
+      const [y,m] = dateStr.split('-');
+      html += `<div class="month-label">${MONTHS[parseInt(m)-1]} ${y}</div>`;
+      lastMonth = mKey;
+    }
+    const dayEvs = evByDate[dateStr] || [];
+    if (dayEvs.length > 0) {
+      dayEvs.forEach(ev => { html += buildEventCard(ev, modLabel, statusIcon); });
+    } else {
+      const d = fmtDate(dateStr);
+      html += `
+      <div class="event-card livre">
+        <div class="event-date-block">
+          <div class="event-day" style="color:#444">${d.day}</div>
+          <div class="event-weekday" style="color:#333">${d.weekday}</div>
+          <div class="event-month-label" style="color:#333">${d.month}</div>
+        </div>
+        <div class="event-info" style="display:flex;align-items:center">
+          <span style="color:#3a3a3a;font-size:14px;font-style:italic">Fim de semana livre</span>
+        </div>
+        <div class="event-actions">
+          <button class="btn btn-ghost btn-sm" onclick="openModalWithDate('${dateStr}')">+ Evento</button>
+        </div>
+      </div>`;
+    }
+  });
+  list.innerHTML = html;
+}
+
+function buildEventCard(ev, modLabel, statusIcon) {
+  const d = fmtDate(ev.data);
+  const loc = [ev.local, ev.cidade && ev.estado ? `${ev.cidade} - ${ev.estado}` : (ev.cidade||ev.estado)].filter(Boolean).join(' · ');
+  return `
+  <div class="event-card ${ev.modalidade}">
+    <div class="event-date-block">
+      <div class="event-day">${d.day}</div>
+      <div class="event-weekday">${d.weekday}</div>
+      <div class="event-month-label">${d.month}</div>
+    </div>
+    <div class="event-info">
+      <div class="event-name">${ev.nome}</div>
+      <div class="event-meta">
+        <span class="badge ${ev.modalidade}">${modLabel[ev.modalidade]||ev.modalidade}</span>
+        ${ev.horario?`<span>🕐 ${ev.horario}</span>`:''}
+        ${loc?`<span>📍 ${loc}</span>`:''}
+        <span>${statusIcon[ev.status]||''} ${ev.status.charAt(0).toUpperCase()+ev.status.slice(1)}</span>
+      </div>
+      ${ev.obs?`<div class="event-obs">${ev.obs}</div>`:''}
+    </div>
+    <div class="event-actions">
+      <button class="btn btn-ghost btn-sm" onclick="openModal('${ev.id}')">✏️</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteEvent('${ev.id}')">🗑️</button>
+    </div>
+  </div>`;
+}
+
+function openModalWithDate(date) {
+  openModal();
+  setTimeout(() => { document.getElementById('fData').value = date; }, 50);
+}
+
+function renderStats() {
+  const now = new Date().toISOString().slice(0,10);
+  // contar fins de semana livres restantes
+  const weekends = getAllWeekends();
+  const eventDates = new Set(events.map(e => e.data));
+  const livresFuturos = weekends.filter(d => d >= now && !eventDates.has(d)).length;
+
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-card"><div class="stat-value">${events.length}</div><div class="stat-label">Eventos</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--accent)">${events.filter(e=>e.data>=now).length}</div><div class="stat-label">Próximos</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:#22c55e">${livresFuturos}</div><div class="stat-label">Dias Livres</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--run)">${events.filter(e=>e.modalidade==='corrida').length}</div><div class="stat-label">Corridas</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--bike)">${events.filter(e=>e.modalidade==='ciclismo').length}</div><div class="stat-label">Ciclismo</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:#f59e0b">${events.filter(e=>e.modalidade==='orcamento').length}</div><div class="stat-label">Orçamento</div></div>
+  `;
+}
+
+function renderCalendar() {
+  document.getElementById('calTitle').textContent = `${MONTHS[calMonth]} ${calYear}`;
+  const grid = document.getElementById('calGrid');
+  let html = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>`<div class="cal-day-header">${d}</div>`).join('');
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const prevDays = new Date(calYear, calMonth, 0).getDate();
+  const today = new Date().toISOString().slice(0,10);
+
+  for (let i=firstDay-1; i>=0; i--) html += `<div class="cal-day other-month"><div class="cal-day-num">${prevDays-i}</div></div>`;
+
+  for (let d=1; d<=daysInMonth; d++) {
+    const ds = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dayEvs = events.filter(e=>e.data===ds);
+    const isToday = ds===today;
+    let dots = dayEvs.slice(0,3).map(e=>`<div class="cal-event-dot ${e.modalidade}" title="${e.nome}" onclick="event.stopPropagation();openModal('${e.id}')">${e.nome}</div>`).join('');
+    if (dayEvs.length>3) dots += `<div style="font-size:10px;color:var(--muted)">+${dayEvs.length-3}</div>`;
+    html += `<div class="cal-day${isToday?' today':''}${dayEvs.length?' has-event':''}">
+      <div class="cal-day-num">${d}</div>${dots}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+function changeMonth(dir) {
+  calMonth+=dir;
+  if(calMonth>11){calMonth=0;calYear++;}
+  if(calMonth<0){calMonth=11;calYear--;}
+  renderCalendar();
+}
+
+function renderAll() { renderStats(); renderList(); }
+
+document.getElementById('modalOverlay').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+document.getElementById('confirmOverlay').addEventListener('click', function(e){ if(e.target===this) closeConfirm(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal(); closeConfirm(); } });
+
+renderAll();
+</script>
+</body>
+</html>
