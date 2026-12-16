@@ -69,8 +69,15 @@
     text-transform: uppercase;
   }
   .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-  .year-tab { font-size: 14px; padding: 12px 16px; }
-  .year-tab.active-year { color: #fff; border-bottom-color: #fff; }
+  .year-btn { display:flex; align-items:center; gap:6px; font-size:16px; padding:12px 16px; color:#fff; border-bottom:2px solid #fff; }
+  .year-btn .arrow { font-size:10px; transition: transform .2s; }
+  .year-btn.open .arrow { transform: rotate(180deg); }
+  @media (max-width:520px){ .tabs{padding:0 8px;} .tab{padding:12px 10px;font-size:14px;} .year-btn{padding:12px 10px;font-size:15px;} .year-strip{padding:10px 12px;} }
+  .year-strip { display:none; background:var(--dark); border-bottom:1px solid var(--border); padding:10px 24px; gap:10px; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .year-strip.open { display:flex; }
+  .year-chip { flex:0 0 auto; min-width:84px; text-align:center; padding:10px 18px; border-radius:999px; cursor:pointer; font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:700; letter-spacing:.5px; color:var(--muted); border:1px solid var(--border); background:#fff1; user-select:none; }
+  .year-chip small { display:block; font-size:10px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; opacity:.8; }
+  .year-chip.active { color:#fff; background:var(--accent); border-color:var(--accent); }
 
   main { max-width: 980px; margin: 0 auto; padding: 24px 16px; }
 
@@ -317,6 +324,51 @@
     header { flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
     .logo { font-size: 14px; }
   }
+  /* ===== ABAS GERAIS / PROCURA ===== */
+  .tab .tl { margin-left: 4px; }
+  @media (max-width:520px){ .tab:not(.active):not(.year-btn) .tl { display:none; } }
+  .sec-intro { color:var(--muted); font-size:13px; margin:0 0 14px; line-height:1.45; }
+  .sec-bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  .sec-bar .search-input { flex:1; min-width:150px; }
+  .gdate { background:var(--card); border:1px solid var(--border); border-radius:10px; margin-bottom:14px; overflow:hidden; }
+  .gdate-head { display:flex; align-items:center; gap:12px; padding:12px 14px; background:#f8f9fa; border-bottom:1px solid var(--border); }
+  .gdate-day { font-family:'Barlow Condensed',sans-serif; font-size:30px; font-weight:700; line-height:1; min-width:42px; text-align:center; }
+  .gdate-day small { display:block; font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
+  .gdate-main { flex:1; min-width:0; }
+  .gdate-main .t { font-weight:600; font-size:15px; }
+  .gdate-main .s { font-size:12px; color:var(--muted); margin-top:2px; }
+  .galt { display:flex; gap:10px; align-items:flex-start; padding:10px 14px; border-top:1px solid var(--border); }
+  .galt:first-of-type { border-top:none; }
+  .galt-info { flex:1; min-width:0; }
+  .galt-name { font-weight:600; font-size:14px; }
+  .galt-meta { font-size:12px; color:var(--muted); margin-top:2px; line-height:1.5; }
+  .galt-actions { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+  .gempty { padding:10px 14px; font-size:13px; color:var(--muted); font-style:italic; }
+  .chip { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px; }
+  .chip.ok { background:rgba(22,163,74,.12); color:#16a34a; }
+  .chip.busy { background:rgba(239,68,68,.12); color:#dc2626; }
+  .chip.cnt { background:rgba(232,93,4,.12); color:var(--run); }
+  .pdate { cursor:pointer; }
+  .pdate-arrow { color:var(--muted); font-size:11px; transition:transform .2s; }
+  .gdate.open .pdate-arrow { transform:rotate(90deg); }
+  .pbody { display:none; }
+  .gdate.open .pbody { display:block; }
+  .pitem { display:flex; gap:12px; align-items:center; padding:10px 14px; border-top:1px solid var(--border); cursor:pointer; }
+  .pitem:hover { background:#fafafa; }
+  .pthumb { width:52px; height:52px; border-radius:6px; object-fit:cover; background:#eef0f3; flex:0 0 auto; display:flex; align-items:center; justify-content:center; font-size:20px; }
+  .banner-prev { width:100%; max-height:260px; object-fit:contain; border-radius:8px; border:1px solid var(--border); background:#f3f4f6; margin-top:8px; display:none; }
+  .banner-prev.show { display:block; }
+  .upload-lbl { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border:1px dashed var(--border); border-radius:6px; cursor:pointer; font-size:13px; color:var(--muted); }
+  .upload-lbl:hover { border-color:var(--accent); color:var(--accent); }
+  .upload-lbl input { display:none; }
+  .det-row { margin-bottom:12px; }
+  .det-row .k { font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; }
+  .det-row .v { font-size:15px; margin-top:2px; word-break:break-word; white-space:pre-wrap; }
+  .st-pill { display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; background:#eef0f3; color:#555; }
+  .st-pill.negociando { background:rgba(245,158,11,.15); color:#b45309; }
+  .st-pill.fechado { background:rgba(22,163,74,.15); color:#16a34a; }
+  .st-pill.recusado { background:rgba(239,68,68,.12); color:#dc2626; }
+  .alt-badge { display:inline-block; margin-top:4px; font-size:12px; color:#6366f1; cursor:pointer; font-weight:600; }
 </style>
 </head>
 <body>
@@ -330,12 +382,14 @@
 </header>
 
 <div class="tabs">
-  <div class="tab active" onclick="switchTab('lista', this)">📋 Lista</div>
-  <div class="tab" onclick="switchTab('calendario', this)">📅 Calendário</div>
+  <div class="tab active" onclick="switchTab('lista', this)">📋<span class="tl">Lista</span></div>
+  <div class="tab" onclick="switchTab('calendario', this)">📅<span class="tl">Calendário</span></div>
+  <div class="tab" id="tabGerais" onclick="switchTab('gerais', this)">🗂️<span class="tl">Gerais</span></div>
+  <div class="tab" id="tabProcura" onclick="switchTab('procura', this)">🔎<span class="tl">Procura</span></div>
   <div style="flex:1"></div>
-  <div class="tab year-tab active-year" id="tab2026" onclick="switchYear(2026, this)">2026</div>
-  <div class="tab year-tab" id="tab2027" onclick="switchYear(2027, this)">2027</div>
+  <div class="tab year-btn" id="yearBtn" onclick="toggleYearStrip()"><span id="yearBtnLabel">2027</span><span class="arrow">▼</span></div>
 </div>
+<div class="year-strip" id="yearStrip"></div>
 
 <main>
   <div class="stats-row" id="statsRow"></div>
@@ -363,6 +417,24 @@
       </div>
       <div class="cal-grid" id="calGrid"></div>
     </div>
+  </div>
+  <!-- EVENTOS GERAIS -->
+  <div id="view-gerais" style="display:none">
+    <p class="sec-intro">Eventos que acontecem na <b>mesma data</b> de um evento meu. Se o meu for cancelado, já tenho alternativas.</p>
+    <div class="sec-bar">
+      <button class="btn btn-primary" onclick="openGeral()">+ Evento geral</button>
+    </div>
+    <div id="geraisList"></div>
+  </div>
+
+  <!-- PROCURA DE DATAS -->
+  <div id="view-procura" style="display:none">
+    <p class="sec-intro">Contratantes que procuraram uma data que eu não tinha livre. Fica registrado para futuras negociações. Toque na data para ver as procuras.</p>
+    <div class="sec-bar">
+      <input type="text" class="search-input" id="procuraSearch" placeholder="Buscar evento, organizador, cidade..." oninput="renderProcuras()">
+      <button class="btn btn-primary" onclick="openProcura()">+ Nova procura</button>
+    </div>
+    <div id="procuraList"></div>
   </div>
 </main>
 
@@ -492,6 +564,98 @@
   </div>
 </div>
 
+<!-- MODAL EVENTO GERAL -->
+<div class="modal-overlay" id="geralOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="geralTitle">Evento geral</div>
+      <button class="modal-close" onclick="closeGeral()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Data *</label><input type="date" class="form-input" id="gData" onchange="updateGDataInfo()"><div id="gDataInfo" style="margin-top:6px"></div></div>
+      <div class="form-group"><label class="form-label">Evento *</label><input type="text" class="form-input" id="gNome" placeholder="Nome do evento"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Cidade</label><input type="text" class="form-input" id="gCidade"></div>
+        <div class="form-group"><label class="form-label">Estado</label><input type="text" class="form-input" id="gEstado" maxlength="2" placeholder="PR"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Local / Largada</label><input type="text" class="form-input" id="gLocal"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Organizador</label><input type="text" class="form-input" id="gOrg"></div>
+        <div class="form-group"><label class="form-label">Contato</label><input type="text" class="form-input" id="gContato" placeholder="WhatsApp / telefone"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Observações</label><textarea class="form-textarea" id="gObs" style="min-height:60px"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeGeral()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveGeral()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PROCURA (formulário) -->
+<div class="modal-overlay" id="procuraOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="procuraTitle">Nova procura</div>
+      <button class="modal-close" onclick="closeProcura()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Data do evento *</label><input type="date" class="form-input" id="pData" onchange="updatePDataInfo()"><div id="pDataInfo" style="margin-top:6px"></div></div>
+      <div class="form-group"><label class="form-label">Evento *</label><input type="text" class="form-input" id="pNome" placeholder="Nome do evento"></div>
+      <div class="form-group"><label class="form-label">Local</label><input type="text" class="form-input" id="pLocal" placeholder="Cidade / local"></div>
+      <div class="form-group">
+        <label class="form-label">Banner</label>
+        <label class="upload-lbl">📷 Escolher imagem<input type="file" accept="image/*" id="pBannerFile" onchange="onBannerPick(this)"></label>
+        <button class="btn btn-ghost btn-sm" id="pBannerRemove" style="display:none;margin-left:6px" onclick="removeBanner()">Remover</button>
+        <img class="banner-prev" id="pBannerPrev" alt="banner">
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Organizador</label><input type="text" class="form-input" id="pOrg"></div>
+        <div class="form-group"><label class="form-label">Contato</label><input type="text" class="form-input" id="pContato" placeholder="WhatsApp / telefone"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Situação</label>
+        <select class="form-select" id="pStatus"><option value="aguardando">Aguardando</option><option value="negociando">Negociando</option><option value="fechado">Fechado</option><option value="recusado">Recusado</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Observações</label><textarea class="form-textarea" id="pObs" style="min-height:60px"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeProcura()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveProcura()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PROCURA (detalhes) -->
+<div class="modal-overlay" id="procuraDetOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Detalhes da procura</div>
+      <button class="modal-close" onclick="closeProcuraDet()">✕</button>
+    </div>
+    <div class="modal-body" id="procuraDetBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" id="pDetDel">🗑️</button>
+      <button class="btn btn-ghost" id="pDetEdit">✏️ Editar</button>
+      <button class="btn btn-primary" onclick="closeProcuraDet()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMAÇÃO GENÉRICA -->
+<div class="modal-overlay" id="askOverlay" style="z-index:260">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-header"><div class="modal-title">Confirmar exclusão</div></div>
+    <div class="modal-body" style="padding:20px 22px">
+      <p style="color:var(--text);font-size:15px" id="askText"></p>
+      <p style="color:var(--muted);font-size:13px;margin-top:6px" id="askSub"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeAsk()">Cancelar</button>
+      <button class="btn btn-danger" onclick="runAsk()">🗑️ Remover</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -582,9 +746,10 @@ if (!events) {
 
 let editingId = null;
 let filterActive = 'todos';
-let activeYear = 2026;
-let calMonth = new Date().getMonth();
-let calYear = new Date().getFullYear();
+const YEARS = [2026, 2027, 2028];
+let activeYear = 2027;
+let calMonth = (new Date().getFullYear() === 2027 ? new Date().getMonth() : 0);
+let calYear = activeYear;
 
 const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const MONTHS_SHORT = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
@@ -600,17 +765,38 @@ function showToast(msg, color='#16a34a') {
 }
 
 function switchTab(tab, el) {
-  document.querySelectorAll('.tab:not(.year-tab)').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab:not(.year-btn)').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
-  document.getElementById('view-lista').style.display = tab === 'lista' ? '' : 'none';
-  document.getElementById('view-calendario').style.display = tab === 'calendario' ? '' : 'none';
+  ['lista','calendario','gerais','procura'].forEach(v => {
+    document.getElementById('view-' + v).style.display = tab === v ? '' : 'none';
+  });
+  document.getElementById('statsRow').style.display = (tab === 'lista' || tab === 'calendario') ? '' : 'none';
   if (tab === 'calendario') renderCalendar();
+  if (tab === 'gerais') renderGerais();
+  if (tab === 'procura') renderProcuras();
 }
 
-function switchYear(year, el) {
+function renderYearStrip() {
+  const now = new Date().getFullYear();
+  document.getElementById('yearBtnLabel').textContent = activeYear;
+  document.getElementById('yearStrip').innerHTML = YEARS.map(y => {
+    const n = events.filter(e => e.data.startsWith(String(y))).length;
+    return `<div class="year-chip${y===activeYear?' active':''}" onclick="switchYear(${y})">${y}<small>${n} evento${n===1?'':'s'}${y===now?' · atual':''}</small></div>`;
+  }).join('');
+}
+
+function toggleYearStrip(force) {
+  const strip = document.getElementById('yearStrip');
+  const open = typeof force === 'boolean' ? force : !strip.classList.contains('open');
+  strip.classList.toggle('open', open);
+  document.getElementById('yearBtn').classList.toggle('open', open);
+  if (open) renderYearStrip();
+}
+
+function switchYear(year) {
   activeYear = year;
-  document.querySelectorAll('.year-tab').forEach(t => t.classList.remove('active-year'));
-  el.classList.add('active-year');
+  toggleYearStrip(false);
+  renderYearStrip();
   filterActive = 'todos';
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   document.querySelector('.filter-btn[data-filter="todos"]').classList.add('active');
@@ -852,6 +1038,7 @@ function buildEventCard(ev, modLabel, statusIcon) {
         <span>${statusIcon[ev.status]||''} ${ev.status.charAt(0).toUpperCase()+ev.status.slice(1)}</span>
       </div>
       ${ev.obs?`<div class="event-obs">${ev.obs}</div>`:''}
+      ${altBadge(ev.data)}
       ${ev.hospResp ? `<div class="event-obs" style="color:${ev.hospResp==='propria'?'#c97c16':'#16a34a'};margin-top:4px">🏨 ${ev.hospResp==='contratante'?'Hospedagem: por conta do contratante':`Hospedagem própria${ev.hospValor?` · R$ ${parseFloat(ev.hospValor).toLocaleString('pt-BR',{minimumFractionDigits:2})}`:''}${ev.hospHotel?' · '+ev.hospHotel:''}${ev.hospNota?' — '+ev.hospNota:''}`}</div>` : ''}
       ${(ev.gastos && ev.gastos.length > 0) ? `<div class="event-obs" style="color:#6b7280;margin-top:4px;font-size:12px">💸 ${ev.gastos.map(g=>`${g.desc}${g.valor?' R$ '+parseFloat(g.valor).toLocaleString('pt-BR',{minimumFractionDigits:2}):''}`).join(' · ')} <span style="color:#ef4444;font-weight:600">= R$ ${ev.gastos.reduce((s,g)=>s+(g.valor||0),0).toLocaleString('pt-BR',{minimumFractionDigits:2})}</span></div>` : ''}
     </div>
@@ -915,7 +1102,7 @@ function changeMonth(dir) {
   renderCalendar();
 }
 
-function renderAll() { renderStats(); renderList(); }
+function renderAll() { renderStats(); renderList(); renderYearStrip(); renderGerais(); renderProcuras(); }
 
 document.getElementById('modalOverlay').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
 document.getElementById('confirmOverlay').addEventListener('click', function(e){ if(e.target===this) closeConfirm(); });
@@ -963,6 +1150,304 @@ function updateGastosTotal() {
   const hasRows = document.querySelectorAll('#gastosContainer .gasto-row').length > 0;
   totalRow.style.display = hasRows ? '' : 'none';
   totalEl.textContent = 'R$ ' + total.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+}
+
+// ===== EVENTOS GERAIS + PROCURA DE DATAS =====
+function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function fmtBR(d) { return d ? d.split('-').reverse().join('/') : ''; }
+function loadLS(k) { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch(e) { return []; } }
+function saveLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { return false; } }
+
+let gerais = loadLS('at_gerais');
+let procuras = loadLS('at_procuras');
+let editingG = null, editingP = null, pBanner = '', pOpen = new Set(), askFn = null;
+
+// disponibilidade da data (olha minha agenda)
+function dateInfoHTML(date) {
+  if (!date) return '';
+  const evs = events.filter(e => e.data === date);
+  if (!evs.length) return '<span class="chip ok">🟢 Data livre na minha agenda</span>';
+  const firm = evs.filter(e => e.status !== 'tentativo');
+  const names = esc(evs.map(e => e.nome).join(' + '));
+  return firm.length ? `<span class="chip busy">🔴 Ocupada: ${names}</span>` : `<span class="chip" style="background:rgba(245,158,11,.15);color:#b45309">🟡 Tentativo: ${names}</span>`;
+}
+
+// ---------- confirmação genérica ----------
+function askConfirm(text, sub, fn) {
+  askFn = fn;
+  document.getElementById('askText').textContent = text;
+  document.getElementById('askSub').textContent = sub || '';
+  document.getElementById('askOverlay').classList.add('open');
+}
+function closeAsk() { document.getElementById('askOverlay').classList.remove('open'); askFn = null; }
+function runAsk() { const f = askFn; closeAsk(); if (f) f(); }
+
+// ---------- EVENTOS GERAIS ----------
+function goToGerais() { switchTab('gerais', document.getElementById('tabGerais')); }
+
+function altBadge(date) {
+  const n = gerais.filter(g => g.data === date).length;
+  return n ? `<div class="alt-badge" onclick="goToGerais()">🗂️ ${n>1 ? n+' eventos gerais' : '1 evento geral'} na mesma data</div>` : '';
+}
+
+function renderGerais() {
+  const box = document.getElementById('geraisList');
+  if (!box) return;
+  const ys = String(activeYear);
+  const list = gerais.filter(g => g.data.startsWith(ys)).sort((a,b) => a.data.localeCompare(b.data) || a.nome.localeCompare(b.nome));
+  if (!list.length) {
+    box.innerHTML = `<div class="empty-state"><div class="icon">🗂️</div><p>Nenhum evento geral em ${activeYear}.<br>Toque em “+ Evento geral” para cadastrar alternativas de uma data.</p></div>`;
+    return;
+  }
+  const dates = [...new Set(list.map(g => g.data))];
+  box.innerHTML = dates.map(date => {
+    const d = fmtDate(date);
+    const mine = events.filter(e => e.data === date);
+    const title = mine.length ? esc(mine.map(e => e.nome).join(' + ')) : 'Sem evento meu nessa data';
+    const alts = list.filter(g => g.data === date);
+    return `<div class="gdate">
+      <div class="gdate-head">
+        <div class="gdate-day">${d.day}<small>${d.weekday} ${d.month}</small></div>
+        <div class="gdate-main">
+          <div class="t">${title}</div>
+          <div class="s">${dateInfoHTML(date)}</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="openGeral(null,'${date}')">+ Alternativa</button>
+      </div>
+      ${alts.map(g => {
+        const loc = [g.local, g.cidade && g.estado ? `${g.cidade} - ${g.estado}` : (g.cidade || g.estado)].filter(Boolean).join(' · ');
+        const org = [g.org, g.contato].filter(Boolean).join(' · ');
+        return `<div class="galt">
+          <div class="galt-info">
+            <div class="galt-name">${esc(g.nome)}</div>
+            <div class="galt-meta">${loc ? '📍 ' + esc(loc) + '<br>' : ''}${org ? '👤 ' + esc(org) + '<br>' : ''}${g.obs ? esc(g.obs) : ''}</div>
+          </div>
+          <div class="galt-actions">
+            <button class="btn btn-ghost btn-sm" title="Criar como evento meu" onclick="assumirGeral('${g.id}')">✅ Assumir</button>
+            <button class="btn btn-ghost btn-sm" onclick="openGeral('${g.id}')">✏️</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteGeral('${g.id}')">🗑️</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+}
+
+function updateGDataInfo() { document.getElementById('gDataInfo').innerHTML = dateInfoHTML(document.getElementById('gData').value); }
+
+function openGeral(id, date) {
+  editingG = id || null;
+  const g = id ? gerais.find(x => x.id === id) : null;
+  document.getElementById('geralTitle').textContent = g ? 'Editar evento geral' : 'Novo evento geral';
+  document.getElementById('gData').value = g ? g.data : (date || '');
+  document.getElementById('gNome').value = g ? g.nome : '';
+  document.getElementById('gCidade').value = g ? (g.cidade || '') : '';
+  document.getElementById('gEstado').value = g ? (g.estado || '') : '';
+  document.getElementById('gLocal').value = g ? (g.local || '') : '';
+  document.getElementById('gOrg').value = g ? (g.org || '') : '';
+  document.getElementById('gContato').value = g ? (g.contato || '') : '';
+  document.getElementById('gObs').value = g ? (g.obs || '') : '';
+  updateGDataInfo();
+  document.getElementById('geralOverlay').classList.add('open');
+}
+function closeGeral() { document.getElementById('geralOverlay').classList.remove('open'); }
+
+function saveGeral() {
+  const data = document.getElementById('gData').value;
+  const nome = document.getElementById('gNome').value.trim();
+  if (!data || !nome) { showToast('⚠️ Informe a data e o nome do evento', '#ef4444'); return; }
+  const obj = {
+    id: editingG || uid(), data, nome,
+    cidade: document.getElementById('gCidade').value.trim(),
+    estado: document.getElementById('gEstado').value.trim().toUpperCase(),
+    local: document.getElementById('gLocal').value.trim(),
+    org: document.getElementById('gOrg').value.trim(),
+    contato: document.getElementById('gContato').value.trim(),
+    obs: document.getElementById('gObs').value.trim()
+  };
+  if (editingG) gerais = gerais.map(x => x.id === editingG ? obj : x); else gerais.push(obj);
+  if (!saveLS('at_gerais', gerais)) showToast('⚠️ Não consegui salvar (sem espaço no navegador)', '#ef4444');
+  else showToast('✅ Evento geral salvo');
+  closeGeral();
+  if (!data.startsWith(String(activeYear))) switchYear(parseInt(data.slice(0,4)) || activeYear); else renderAll();
+}
+
+function deleteGeral(id) {
+  const g = gerais.find(x => x.id === id); if (!g) return;
+  askConfirm('Remover este evento geral?', g.nome + ' — ' + fmtBR(g.data), () => {
+    gerais = gerais.filter(x => x.id !== id);
+    saveLS('at_gerais', gerais); renderAll();
+    showToast('🗑️ Removido', '#6b7280');
+  });
+}
+
+function assumirGeral(id) {
+  const g = gerais.find(x => x.id === id); if (!g) return;
+  openModal();
+  document.getElementById('fNome').value = g.nome;
+  document.getElementById('fData').value = g.data;
+  document.getElementById('fCidade').value = g.cidade || '';
+  document.getElementById('fEstado').value = g.estado || '';
+  document.getElementById('fLocal').value = g.local || '';
+  document.getElementById('fObs').value = [g.org, g.contato, g.obs].filter(Boolean).join(' · ');
+  document.getElementById('fStatus').value = 'tentativo';
+  showToast('Dados preenchidos — revise e salve', '#6b7280');
+}
+
+// ---------- PROCURA DE DATAS ----------
+function renderProcuras() {
+  const box = document.getElementById('procuraList');
+  if (!box) return;
+  const q = (document.getElementById('procuraSearch').value || '').toLowerCase();
+  const ys = String(activeYear);
+  const list = procuras.filter(p => p.data.startsWith(ys) && (!q || [p.nome, p.local, p.org, p.contato, p.obs].join(' ').toLowerCase().includes(q)))
+    .sort((a,b) => a.data.localeCompare(b.data) || a.nome.localeCompare(b.nome));
+  if (!list.length) {
+    box.innerHTML = `<div class="empty-state"><div class="icon">🔎</div><p>${q ? 'Nenhuma procura encontrada.' : `Nenhuma procura de data em ${activeYear}.<br>Toque em “+ Nova procura” quando um contratante pedir uma data.`}</p></div>`;
+    return;
+  }
+  const dates = [...new Set(list.map(p => p.data))];
+  box.innerHTML = dates.map(date => {
+    const d = fmtDate(date);
+    const items = list.filter(p => p.data === date);
+    const open = pOpen.has(date) || !!q;
+    return `<div class="gdate${open ? ' open' : ''}">
+      <div class="gdate-head pdate" onclick="togglePDate('${date}')">
+        <div class="gdate-day">${d.day}<small>${d.weekday} ${d.month}</small></div>
+        <div class="gdate-main">
+          <div class="t"><span class="chip cnt">${items.length} procura${items.length>1?'s':''}</span></div>
+          <div class="s" style="margin-top:4px">${dateInfoHTML(date)}</div>
+        </div>
+        <span class="pdate-arrow">▶</span>
+      </div>
+      <div class="pbody">
+        ${items.map(p => `<div class="pitem" onclick="openProcuraDet('${p.id}')">
+          ${p.banner ? `<img class="pthumb" src="${p.banner}" alt="">` : `<div class="pthumb">🔎</div>`}
+          <div class="galt-info">
+            <div class="galt-name">${esc(p.nome)}</div>
+            <div class="galt-meta">${[p.local, p.org].filter(Boolean).map(esc).join(' · ')}</div>
+          </div>
+          <span class="st-pill ${esc(p.status)}">${esc((p.status || 'aguardando').toUpperCase())}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function togglePDate(date) {
+  if (pOpen.has(date)) pOpen.delete(date); else pOpen.add(date);
+  renderProcuras();
+}
+
+function updatePDataInfo() { document.getElementById('pDataInfo').innerHTML = dateInfoHTML(document.getElementById('pData').value); }
+
+function setBannerPreview(src) {
+  const img = document.getElementById('pBannerPrev');
+  if (src) { img.src = src; img.classList.add('show'); } else { img.removeAttribute('src'); img.classList.remove('show'); }
+  document.getElementById('pBannerRemove').style.display = src ? '' : 'none';
+}
+function removeBanner() { pBanner = ''; setBannerPreview(''); }
+
+function onBannerPick(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onerror = () => showToast('⚠️ Não consegui ler a imagem', '#ef4444');
+  reader.onload = () => {
+    const raw = reader.result;
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const max = 900, s = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        pBanner = c.toDataURL('image/jpeg', 0.78);
+      } catch(e) { pBanner = raw; }
+      setBannerPreview(pBanner);
+    };
+    img.onerror = () => { pBanner = raw.length < 1500000 ? raw : ''; setBannerPreview(pBanner); if (!pBanner) showToast('⚠️ Imagem inválida ou muito grande', '#ef4444'); };
+    img.src = raw;
+  };
+  reader.readAsDataURL(file);
+  input.value = '';
+}
+
+function openProcura(id, date) {
+  editingP = id || null;
+  const p = id ? procuras.find(x => x.id === id) : null;
+  document.getElementById('procuraTitle').textContent = p ? 'Editar procura' : 'Nova procura';
+  document.getElementById('pData').value = p ? p.data : (date || '');
+  document.getElementById('pNome').value = p ? p.nome : '';
+  document.getElementById('pLocal').value = p ? (p.local || '') : '';
+  document.getElementById('pOrg').value = p ? (p.org || '') : '';
+  document.getElementById('pContato').value = p ? (p.contato || '') : '';
+  document.getElementById('pStatus').value = p ? (p.status || 'aguardando') : 'aguardando';
+  document.getElementById('pObs').value = p ? (p.obs || '') : '';
+  pBanner = p ? (p.banner || '') : '';
+  setBannerPreview(pBanner);
+  updatePDataInfo();
+  document.getElementById('procuraOverlay').classList.add('open');
+}
+function closeProcura() { document.getElementById('procuraOverlay').classList.remove('open'); }
+
+function saveProcura() {
+  const data = document.getElementById('pData').value;
+  const nome = document.getElementById('pNome').value.trim();
+  if (!data || !nome) { showToast('⚠️ Informe a data e o nome do evento', '#ef4444'); return; }
+  const obj = {
+    id: editingP || uid(), data, nome,
+    local: document.getElementById('pLocal').value.trim(),
+    org: document.getElementById('pOrg').value.trim(),
+    contato: document.getElementById('pContato').value.trim(),
+    status: document.getElementById('pStatus').value,
+    obs: document.getElementById('pObs').value.trim(),
+    banner: pBanner,
+    criado: editingP ? ((procuras.find(x => x.id === editingP) || {}).criado || '') : new Date().toISOString().slice(0,10)
+  };
+  const prev = procuras.slice();
+  if (editingP) procuras = procuras.map(x => x.id === editingP ? obj : x); else procuras.push(obj);
+  if (!saveLS('at_procuras', procuras)) {
+    obj.banner = '';
+    if (saveLS('at_procuras', procuras)) showToast('⚠️ Salvei sem o banner (sem espaço no navegador)', '#f59e0b');
+    else { procuras = prev; showToast('⚠️ Não consegui salvar (sem espaço)', '#ef4444'); return; }
+  } else showToast('✅ Procura salva');
+  pOpen.add(data);
+  closeProcura();
+  if (!data.startsWith(String(activeYear))) switchYear(parseInt(data.slice(0,4)) || activeYear); else renderAll();
+}
+
+function openProcuraDet(id) {
+  const p = procuras.find(x => x.id === id); if (!p) return;
+  const digits = (p.contato || '').replace(/\D/g, '');
+  const contato = p.contato ? (digits.length >= 10 ? `${esc(p.contato)}<br><a href="https://wa.me/${digits.length <= 11 ? '55' + digits : digits}" style="color:#16a34a;font-weight:600">💬 Abrir WhatsApp</a> · <a href="tel:${digits}" style="color:var(--accent);font-weight:600">📞 Ligar</a>` : esc(p.contato)) : '';
+  const row = (k, v) => v ? `<div class="det-row"><div class="k">${k}</div><div class="v">${v}</div></div>` : '';
+  const d = fmtDate(p.data);
+  document.getElementById('procuraDetBody').innerHTML =
+    row('Evento', `<b>${esc(p.nome)}</b>`) +
+    row('Data', `${d.weekday} ${fmtBR(p.data)}<div style="margin-top:4px">${dateInfoHTML(p.data)}</div>`) +
+    row('Local', esc(p.local)) +
+    row('Organizador', esc(p.org)) +
+    row('Contato', contato) +
+    row('Situação', `<span class="st-pill ${esc(p.status)}">${esc((p.status || 'aguardando').toUpperCase())}</span>`) +
+    row('Observações', esc(p.obs)) +
+    (p.banner ? `<div class="det-row"><div class="k">Banner</div><img class="banner-prev show" src="${p.banner}" alt="banner"></div>` : '') +
+    row('Registrado em', fmtBR(p.criado));
+  document.getElementById('pDetEdit').onclick = () => { closeProcuraDet(); openProcura(id); };
+  document.getElementById('pDetDel').onclick = () => deleteProcura(id);
+  document.getElementById('procuraDetOverlay').classList.add('open');
+}
+function closeProcuraDet() { document.getElementById('procuraDetOverlay').classList.remove('open'); }
+
+function deleteProcura(id) {
+  const p = procuras.find(x => x.id === id); if (!p) return;
+  askConfirm('Remover esta procura?', p.nome + ' — ' + fmtBR(p.data), () => {
+    procuras = procuras.filter(x => x.id !== id);
+    saveLS('at_procuras', procuras);
+    closeProcuraDet(); renderAll();
+    showToast('🗑️ Removido', '#6b7280');
+  });
 }
 
 renderAll();
