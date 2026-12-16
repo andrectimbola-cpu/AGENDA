@@ -69,12 +69,13 @@
     text-transform: uppercase;
   }
   .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-  .year-btn { display:flex; align-items:center; gap:6px; font-size:16px; padding:12px 16px; color:#fff; border-bottom:2px solid #fff; }
+  .tab.year-btn { display:flex; align-items:center; gap:6px; font-size:17px; font-weight:700; padding:6px 14px; margin:7px 0 7px 8px; color:#fff; background:var(--accent); border:none; border-radius:999px; align-self:center; }
   .year-btn .arrow { font-size:10px; transition: transform .2s; }
   .year-btn.open .arrow { transform: rotate(180deg); }
-  @media (max-width:520px){ .tabs{padding:0 8px;} .tab{padding:12px 10px;font-size:14px;} .year-btn{padding:12px 10px;font-size:15px;} .year-strip{padding:10px 12px;} }
+  @media (max-width:520px){ .tabs{padding:0 8px;} .tab{padding:12px 10px;font-size:14px;} .tab.year-btn{padding:6px 12px;font-size:16px;margin-left:4px;} .year-strip{padding:10px 12px;} }
   .year-strip { display:none; background:var(--dark); border-bottom:1px solid var(--border); padding:10px 24px; gap:10px; overflow-x:auto; -webkit-overflow-scrolling:touch; }
   .year-strip.open { display:flex; }
+  .year-chip.hist small { color:var(--accent); }
   .year-chip { flex:0 0 auto; min-width:84px; text-align:center; padding:10px 18px; border-radius:999px; cursor:pointer; font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:700; letter-spacing:.5px; color:var(--muted); border:1px solid var(--border); background:#fff1; user-select:none; }
   .year-chip small { display:block; font-size:10px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; opacity:.8; }
   .year-chip.active { color:#fff; background:var(--accent); border-color:var(--accent); }
@@ -386,7 +387,6 @@
   <div class="tab" onclick="switchTab('calendario', this)">📅<span class="tl">Calendário</span></div>
   <div class="tab" id="tabGerais" onclick="switchTab('gerais', this)">🗂️<span class="tl">Gerais</span></div>
   <div class="tab" id="tabProcura" onclick="switchTab('procura', this)">🔎<span class="tl">Procura</span></div>
-  <div style="flex:1"></div>
   <div class="tab year-btn" id="yearBtn" onclick="toggleYearStrip()"><span id="yearBtnLabel">2027</span><span class="arrow">▼</span></div>
 </div>
 <div class="year-strip" id="yearStrip"></div>
@@ -777,11 +777,11 @@ function switchTab(tab, el) {
 }
 
 function renderYearStrip() {
-  const now = new Date().getFullYear();
   document.getElementById('yearBtnLabel').textContent = activeYear;
-  document.getElementById('yearStrip').innerHTML = YEARS.map(y => {
+  document.getElementById('yearStrip').innerHTML = YEARS.filter(y => y !== activeYear).map(y => {
     const n = events.filter(e => e.data.startsWith(String(y))).length;
-    return `<div class="year-chip${y===activeYear?' active':''}" onclick="switchYear(${y})">${y}<small>${n} evento${n===1?'':'s'}${y===now?' · atual':''}</small></div>`;
+    const hist = y < 2027;
+    return `<div class="year-chip${hist?' hist':''}" onclick="switchYear(${y})">${y}<small>${hist?'Histórico · ':''}${n} evento${n===1?'':'s'}</small></div>`;
   }).join('');
 }
 
@@ -945,7 +945,7 @@ function renderList() {
   const statusIcon = { confirmado:'✅', tentativo:'⏳', concluido:'🏁' };
 
   // Se tem busca/filtro ativo (exceto "todos"), mostra só a lista filtrada normal
-  const isFiltered = filterActive !== 'todos' || q;
+  const isFiltered = filterActive !== 'todos' || q || activeYear < 2027;
   const yearStr = String(activeYear);
 
   if (isFiltered) {
@@ -1062,6 +1062,19 @@ function renderStats() {
   const eventDates = new Set(yearEvents.map(e => e.data));
   const livresFuturos = weekends.filter(d => d >= now && !eventDates.has(d)).length;
 
+  if (activeYear < 2027) {
+    const brl = v => 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+    const totalValor = yearEvents.reduce((t,e) => t + (parseFloat(e.valor) || 0), 0);
+    const totalGastos = yearEvents.reduce((t,e) => t + (e.gastos || []).reduce((x,g) => x + (parseFloat(g.valor) || 0), 0), 0);
+    document.getElementById('statsRow').innerHTML = `
+      <div class="stat-card"><div class="stat-value">${yearEvents.length}</div><div class="stat-label">Eventos ${activeYear}</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:var(--run)">${yearEvents.filter(e=>e.modalidade==='corrida').length}</div><div class="stat-label">Corridas</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:var(--bike)">${yearEvents.filter(e=>e.modalidade==='ciclismo').length}</div><div class="stat-label">Ciclismo</div></div>
+      <div class="stat-card"><div class="stat-value">${yearEvents.filter(e=>e.modalidade==='ambos').length}</div><div class="stat-label">Ambos</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:#16a34a;font-size:20px">${brl(totalValor)}</div><div class="stat-label">Valor dos eventos</div></div>
+      <div class="stat-card"><div class="stat-value" style="color:#dc2626;font-size:20px">${brl(totalGastos)}</div><div class="stat-label">Gastos</div></div>`;
+    return;
+  }
   document.getElementById('statsRow').innerHTML = `
     <div class="stat-card"><div class="stat-value">${yearEvents.length}</div><div class="stat-label">Eventos ${activeYear}</div></div>
     <div class="stat-card"><div class="stat-value" style="color:var(--accent)">${yearEvents.filter(e=>e.data>=now).length}</div><div class="stat-label">Próximos</div></div>
